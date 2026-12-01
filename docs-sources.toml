@@ -38,7 +38,11 @@ accent = "orange"
 [vulnly]
 name = "Vulnly"
 repo = "fullstackspectrum/Vulnly"
+ref = "main"
+docs = true
+edit = false        # a mirror of the private vulnly-core; docs are written there
 summary = "Turns scanner JSON into one offline HTML report, ranked with EPSS, KEV and VEX."
+meta = "cli · report"
 accent = "yellow"
 
 [gitpulse]
