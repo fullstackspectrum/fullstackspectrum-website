@@ -25,7 +25,7 @@
 .docs-hero p:not(.eyebrow) { margin: 0; max-width: 62ch; font-family: var(--font-mono); font-size: 16px; line-height: 1.6; color: var(--text-dim); }
 
 .docs-tools h2 { font-size: 32px; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 24px; }
-.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .tool-card {
   display: flex; flex-direction: column; gap: 14px; padding: 24px;
   background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text-dim);

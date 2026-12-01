@@ -502,6 +502,12 @@ def render_page(tool: dict, page: Page, prev: Page | None, nxt: Page | None) -> 
     if nxt:
         pager.append(f'<a class="pager-next" href="{nxt.url}"><span>next →</span><strong>{e(nxt.title)}</strong></a>')
 
+    # A mirror (edit = false in docs-sources.toml) is overwritten from a private
+    # repo, so an edit there would be lost: point readers at issues instead.
+    if tool.get("edit", True):
+        edit = f'<a href="https://github.com/{e(repo)}/edit/main/{e(page.rel)}" rel="noopener">edit this page ↗</a>'
+    else:
+        edit = f'<a href="https://github.com/{e(repo)}/issues" rel="noopener">report a problem ↗</a>'
     crumb_tail = f' <span aria-hidden="true">/</span> <span aria-current="page">{e(page.title)}</span>' if page.slug else ""
     eyebrow = e(page.title.lower()) if page.slug else "overview"
     lede = f'<p class="docs-lede">{e(page.description)}</p>' if page.slug and page.description else ""
@@ -527,7 +533,7 @@ def render_page(tool: dict, page: Page, prev: Page | None, nxt: Page | None) -> 
     </div>
     <nav class="docs-pager" aria-label="Previous and next page">{"".join(pager)}</nav>
     <div class="docs-source">
-      <a href="https://github.com/{e(repo)}/edit/main/{e(page.rel)}" rel="noopener">edit this page ↗</a>
+      {edit}
       <span>source: {e(repo)}/{e(page.rel)}</span>
     </div>
   </main>
