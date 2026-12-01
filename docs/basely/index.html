@@ -64,7 +64,7 @@
     <div class="article-body docs-body">
 
 <p>Point Basely at a Dockerfile and it compares each <code>FROM</code> with the alternatives: official <code>-slim</code> and <code>-alpine</code> variants, <a href="https://dhi.io" rel="noopener">Docker Hardened Images</a>, <a href="https://images.chainguard.dev" rel="noopener">Chainguard</a> images, and newer releases of the same runtime. Then it recommends the best image that won't break the stage, as a <code>FROM</code> line to change.</p>
-<figure><img src="/docs/basely/_img/report.png" alt="The Basely HTML report for a two-stage Python Dockerfile" loading="lazy"></figure>
+<figure><img src="/docs/basely/assets/report.png" alt="The Basely HTML report for a two-stage Python Dockerfile" loading="lazy"></figure>
 <h2 id="what-it-compares">What it compares<a class="anchor" href="#what-it-compares" aria-label="Link to this section">#</a></h2>
 <ul><li><strong>Vulnerabilities</strong>, by severity, from <a href="https://osv.dev" rel="noopener">OSV</a>: the distro's own advisory feed for OS packages, so backported fixes count as fixed, plus the language packages the image ships. Where an image publishes VEX, advisories its vendor rules out are left out.</li><li><strong>Size</strong>, as the compressed download.</li><li><strong>Fit with your Dockerfile:</strong> a stage with <code>RUN apt-get</code> needs a shell and apt, so a distroless or Alpine image would break it. Basely also checks glibc versus musl, the runtime version, the user, platforms and image age.</li></ul>
 <h2 id="what-it-never-does">What it never does<a class="anchor" href="#what-it-never-does" aria-label="Link to this section">#</a></h2>

@@ -315,6 +315,8 @@ def build_tool(key: str, cfg: dict, checkout: Path, commit: str, out: Path) -> t
             except ValueError:
                 slug = src.stem.lower()  # a repo file outside docs/, like CHANGELOG.md
             slug = "" if slug == "index" else slug
+            if slug.split("/")[0] == "assets":
+                raise DocsError(f"{repo}: {entry}: the URL /docs/{key}/assets/ is kept for images")
             if not re.fullmatch(r"[a-z0-9][a-z0-9/_-]*|", slug):
                 raise DocsError(f"{repo}: {entry} gives the URL slug '{slug}'; use lower-case names")
             page = Page(key, src, src.relative_to(checkout.resolve()).as_posix(), slug)
@@ -323,7 +325,8 @@ def build_tool(key: str, cfg: dict, checkout: Path, commit: str, out: Path) -> t
         sections.append((section["name"], pages))
 
     images: dict[Path, str] = {}
-    img_dir = out / key / "_img"
+    # Not "_img": GitHub Pages runs Jekyll, which drops folders starting with "_".
+    img_dir = out / key / "assets"
 
     for page in by_path.values():
         here = page.src.parent
@@ -354,7 +357,7 @@ def build_tool(key: str, cfg: dict, checkout: Path, commit: str, out: Path) -> t
                 if name in images.values():
                     name = f"{len(images)}-{name}"
                 images[src] = name
-            return f"/docs/{key}/_img/{images[src]}"
+            return f"/docs/{key}/assets/{images[src]}"
 
         meta, text = front_matter(page.src.read_text(encoding="utf-8"))
         r = Renderer(resolve, image)
