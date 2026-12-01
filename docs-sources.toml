@@ -29,7 +29,10 @@ accent = "blue"
 [sbomly]
 name = "Sbomly"
 repo = "fullstackspectrum/sbomly"
+ref = "main"
+docs = true
 summary = "Diffs two SBOMs and flags integrity, licence and supplier changes."
+meta = "cli · action · report"
 accent = "orange"
 
 [vulnly]
