@@ -20,7 +20,10 @@ accent = "red"
 [basely]
 name = "Basely"
 repo = "fullstackspectrum/basely"
+ref = "main"
+docs = true
 summary = "Recommends a smaller, safer base image for each stage of a Dockerfile."
+meta = "cli · action · report"
 accent = "blue"
 
 [sbomly]

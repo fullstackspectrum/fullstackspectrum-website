@@ -111,7 +111,7 @@
 .docs-body td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .docs-body tr:last-child td { border-bottom: 0; }
 .docs-body td:first-child { white-space: nowrap; }
-.docs-body td :not(pre) > code, .docs-body td code { font-size: 13px; }
+.docs-body td :not(pre) > code, .docs-body td code { font-size: 13px; white-space: nowrap; }
 
 /* Callouts */
 .callout {
