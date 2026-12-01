@@ -48,15 +48,3 @@ accent = "yellow"
 [gitpulse]
 name = "GitPulse"
 repo = "fullstackspectrum/gitpulse"
-
-[forgely]
-name = "Forgely"
-repo = "fullstackspectrum/Forgely"
-
-[assay]
-name = "Assay"
-repo = "fullstackspectrum/Assay"
-
-[policy-insights]
-name = "Policy Insights"
-repo = "fullstackspectrum/policy-insights"
