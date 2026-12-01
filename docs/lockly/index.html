@@ -64,7 +64,7 @@
     <div class="article-body docs-body">
 
 <p>A dependency bump can change a few lines of <code>package.json</code> and thousands of lines of <code>package-lock.json</code>. Nobody reviews the second part. Lockly does: it reads a lockfile before and after a change, lists what moved, and flags the changes a reviewer should stop for.</p>
-<figure><img src="/docs/lockly/_img/report.png" alt="The Lockly HTML report" loading="lazy"></figure>
+<figure><img src="/docs/lockly/assets/report.png" alt="The Lockly HTML report" loading="lazy"></figure>
 <h2 id="what-it-flags">What it flags<a class="anchor" href="#what-it-flags" aria-label="Link to this section">#</a></h2>
 <ul><li><strong>Install scripts:</strong> a package that now runs code when it's installed, the most common route for npm malware.</li><li><strong>A new publisher:</strong> a release published by an account new to the package, or no longer through trusted publishing.</li><li><strong>Lost provenance:</strong> the release before had a provenance attestation, this one doesn't.</li><li><strong>Fresh releases and packages:</strong> a version published in the last few days, or a package that's only weeks old.</li><li><strong>Changed contents or sources:</strong> the same version with a different hash, or a package suddenly coming from git, a URL or another registry.</li><li><strong>Known vulnerabilities</strong> in the new versions, from <a href="https://osv.dev" rel="noopener">OSV</a>, and the ones an upgrade fixes.</li><li><strong>Deprecations, yanks and licence changes</strong>, including new copyleft terms.</li></ul>
 <p>Every finding type is described in <a href="/docs/lockly/reference/findings/">Finding types</a>.</p>
