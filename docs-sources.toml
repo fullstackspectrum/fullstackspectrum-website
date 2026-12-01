@@ -1,0 +1,52 @@
+# Tools whose docs are built into /docs by scripts/build_docs.py.
+#
+# With `docs = true`, the tool's repo must have docs/docs.toml (the sidebar)
+# and the Markdown pages it lists; they are fetched at `ref` and rendered to
+# /docs/<key>/. Without it, the docs home links to the tool's README instead.
+# Order here is the order on the docs home.
+#
+# `ref` is a branch or tag. Point it at the latest release tag once a release
+# includes docs/, so the site documents what people can install.
+
+[lockly]
+name = "Lockly"
+repo = "fullstackspectrum/lockly"
+ref = "main"
+docs = true
+summary = "Explains what changed in a lockfile diff, and flags the changes worth a review."
+meta = "cli · action · report"
+accent = "red"
+
+[basely]
+name = "Basely"
+repo = "fullstackspectrum/basely"
+summary = "Recommends a smaller, safer base image for each stage of a Dockerfile."
+accent = "blue"
+
+[sbomly]
+name = "Sbomly"
+repo = "fullstackspectrum/sbomly"
+summary = "Diffs two SBOMs and flags integrity, licence and supplier changes."
+accent = "orange"
+
+[vulnly]
+name = "Vulnly"
+repo = "fullstackspectrum/Vulnly"
+summary = "Turns scanner JSON into one offline HTML report, ranked with EPSS, KEV and VEX."
+accent = "yellow"
+
+[gitpulse]
+name = "GitPulse"
+repo = "fullstackspectrum/gitpulse"
+
+[forgely]
+name = "Forgely"
+repo = "fullstackspectrum/Forgely"
+
+[assay]
+name = "Assay"
+repo = "fullstackspectrum/Assay"
+
+[policy-insights]
+name = "Policy Insights"
+repo = "fullstackspectrum/policy-insights"

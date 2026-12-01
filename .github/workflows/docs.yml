@@ -1,0 +1,66 @@
+name: Build docs
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs-sources.toml"
+      - "scripts/build_docs.py"
+  pull_request:
+    paths:
+      - "docs-sources.toml"
+      - "scripts/build_docs.py"
+      - "docs/**"
+  schedule:
+    - cron: "17 6 * * *"   # daily, to pick up docs changes in the tool repos
+  workflow_dispatch:
+  repository_dispatch:
+    types: [docs]          # a tool repo can trigger a rebuild after a release
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build docs
+        run: python3 scripts/build_docs.py
+      - name: Show what would change
+        run: |
+          {
+            echo "### Docs after a rebuild from the tool repos"
+            echo '```'
+            git status --short docs/ || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  update:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build docs
+        run: python3 scripts/build_docs.py
+      - name: Commit if changed
+        run: |
+          git add -A docs/
+          if git diff --cached --quiet; then
+            echo "Docs unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update docs"
+          git push
