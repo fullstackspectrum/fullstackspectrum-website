@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Full-Stack-Spectrum — Open-source security &amp; developer tooling</title>
-  <meta name="description" content="Full-Stack-Spectrum builds open-source security and developer tooling: Lockly, Basely, Sbomly, GitPulse, Forgely, Vulnly, Assay and Policy Insights.">
+  <meta name="description" content="Full-Stack-Spectrum builds open-source security and developer tooling: Lockly, Basely, Sbomly, Vulnly and GitPulse.">
   <meta name="theme-color" content="#0a0d12">
   <link rel="canonical" href="https://fullstackspectrum.com/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -78,8 +78,8 @@
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>CVE triage</span><span>SBOM &amp; SCA</span><span>SBOM diffs</span><span>lockfile reviews</span><span>base image advice</span><span>blast-radius mapping</span><span>offline HTML reports</span><span>GitHub traffic analytics</span><span>policy decision logs</span><span>Trivy · Grype · Snyk</span><span>OSV data</span><span>Docker · Homebrew · PyPI</span>
-      <span>CVE triage</span><span>SBOM &amp; SCA</span><span>SBOM diffs</span><span>lockfile reviews</span><span>base image advice</span><span>blast-radius mapping</span><span>offline HTML reports</span><span>GitHub traffic analytics</span><span>policy decision logs</span><span>Trivy · Grype · Snyk</span><span>OSV data</span><span>Docker · Homebrew · PyPI</span>
+      <span>CVE triage</span><span>SBOM &amp; SCA</span><span>SBOM diffs</span><span>lockfile reviews</span><span>base image advice</span><span>offline HTML reports</span><span>GitHub traffic analytics</span><span>Trivy · Grype · Snyk</span><span>OSV data</span><span>Docker · Homebrew · PyPI</span>
+      <span>CVE triage</span><span>SBOM &amp; SCA</span><span>SBOM diffs</span><span>lockfile reviews</span><span>base image advice</span><span>offline HTML reports</span><span>GitHub traffic analytics</span><span>Trivy · Grype · Snyk</span><span>OSV data</span><span>Docker · Homebrew · PyPI</span>
     </div>
   </div>
 
@@ -96,7 +96,6 @@
           <button class="filter" data-filter="all" aria-pressed="true">all</button>
           <button class="filter" data-filter="security" aria-pressed="false">security</button>
           <button class="filter" data-filter="analytics" aria-pressed="false">analytics</button>
-          <button class="filter" data-filter="cloudsmith" aria-pressed="false">cloudsmith</button>
         </div>
       </div>
 
@@ -162,42 +161,6 @@
           <div class="card-links"><a href="https://github.com/fullstackspectrum/gitpulse" target="_blank" rel="noopener">source ↗</a><a href="https://pypi.org/project/gitpulse-analytics/" target="_blank" rel="noopener">pypi ↗</a></div>
         </article>
 
-        <article class="card reveal" data-tags="security cloudsmith" data-repo="Forgely">
-          <div class="card-top">
-            <div class="card-tags"><span class="tag">TypeScript</span><span class="tag">Docker</span></div>
-            <span class="stars" data-stars></span>
-          </div>
-          <h3><a href="https://github.com/fullstackspectrum/Forgely" target="_blank" rel="noopener">Forgely</a></h3>
-          <p class="card-kicker">security graphs</p>
-          <p class="card-desc">Maps SCA (CVEs, transitive risk, quarantine) and CIEM (members, teams, service accounts) into interactive graphs so teams can trace blast radius and attack paths at a glance.</p>
-          <div class="install"><span class="prompt">$</span><code>docker run -d -p 8000:8000 fullstackspectrum/forgely:latest</code><button class="copy" type="button">copy</button></div>
-          <div class="card-links"><a href="https://github.com/fullstackspectrum/Forgely" target="_blank" rel="noopener">source ↗</a><a href="https://hub.docker.com/r/fullstackspectrum/forgely" target="_blank" rel="noopener">docker hub ↗</a></div>
-        </article>
-
-        <article class="card reveal" data-tags="security cloudsmith" data-repo="Assay">
-          <div class="card-top">
-            <div class="card-tags"><span class="tag">Python</span><span class="tag">CLI</span></div>
-            <span class="stars" data-stars></span>
-          </div>
-          <h3><a href="https://github.com/fullstackspectrum/Assay" target="_blank" rel="noopener">Assay</a></h3>
-          <p class="card-kicker">repo vuln summaries</p>
-          <p class="card-desc">Summarise OSV vulnerability data across Cloudsmith workspaces and repositories, as rich terminal reports or JSON.</p>
-          <div class="install"><span class="prompt">$</span><code>uv run assay.py --workspace &lt;workspace&gt;</code><button class="copy" type="button">copy</button></div>
-          <div class="card-links"><a href="https://github.com/fullstackspectrum/Assay" target="_blank" rel="noopener">source ↗</a><a href="https://github.com/fullstackspectrum/Assay/releases/latest" target="_blank" rel="noopener">releases ↗</a></div>
-        </article>
-
-        <article class="card reveal" data-tags="analytics cloudsmith" data-repo="policy-insights">
-          <div class="card-top">
-            <div class="card-tags"><span class="tag">Python</span><span class="tag">CLI</span></div>
-            <span class="stars" data-stars></span>
-          </div>
-          <h3><a href="https://github.com/fullstackspectrum/policy-insights" target="_blank" rel="noopener">Policy Insights</a></h3>
-          <p class="card-kicker">policy log dashboards</p>
-          <p class="card-desc">Turn Cloudsmith policy decision logs into a terminal report or HTML dashboard: activity over time, noisiest policies, and breakdowns by repo, format and package.</p>
-          <div class="install"><span class="prompt">$</span><code>uv run policy-insights --help</code><button class="copy" type="button">copy</button></div>
-          <div class="card-links"><a href="https://github.com/fullstackspectrum/policy-insights" target="_blank" rel="noopener">source ↗</a><a href="https://github.com/fullstackspectrum/policy-insights/releases/latest" target="_blank" rel="noopener">releases ↗</a></div>
-        </article>
-
       </div>
     </div>
   </section>
@@ -209,8 +172,8 @@
         <p class="eyebrow">about</p>
         <h2 style="margin-bottom:24px">Security tooling,<br>end to end.</h2>
         <p>Full-Stack-Spectrum is where I build and publish <strong>open-source tools for DevSecOps teams</strong> — the stuff I wished existed when staring at a wall of scanner JSON.</p>
-        <p>The focus is on <strong>turning noisy data into decisions</strong>: which CVEs actually matter, where the blast radius ends, and which policies are doing the work.</p>
-        <p>Everything ships the easy way — <strong>Homebrew, PyPI or a single Docker container</strong> — and the Cloudsmith tools are community projects, not affiliated with Cloudsmith.</p>
+        <p>The focus is on <strong>turning noisy data into decisions</strong>: which CVEs actually matter, which dependency changes deserve a review, and which base image to build on.</p>
+        <p>Everything ships the easy way — <strong>Homebrew, PyPI or a single Docker container</strong>.</p>
       </div>
       <div class="terminal reveal" aria-label="Profile summary">
         <div class="terminal-bar"><i></i><i></i><i></i><span>~/fullstackspectrum</span></div>
