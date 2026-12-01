@@ -132,7 +132,12 @@ class Renderer:
             rows = []
             for line in lines:
                 if line.startswith("$ "):
-                    rows.append(f'<span class="c-prompt">$ </span><span class="c-cmd">{html.escape(line[2:])}</span>')
+                    # A trailing "  # comment" is dimmed and left out of what the copy button copies.
+                    cmd, sep, comment = line[2:].partition("  #")
+                    pad = cmd[len(cmd.rstrip()):]
+                    cmd = cmd.rstrip()
+                    note = f'<span class="c-out">{pad}  #{html.escape(comment)}</span>' if sep else ""
+                    rows.append(f'<span class="c-prompt">$ </span><span class="c-cmd">{html.escape(cmd)}</span>{note}')
                 else:
                     rows.append(f'<span class="c-out">{html.escape(line)}</span>')
             body = "\n".join(rows)
@@ -145,6 +150,11 @@ class Renderer:
                 else:
                     rows.append(html.escape(line))
             body = "\n".join(rows)
+        elif lang == "diff":
+            cls = {"+": "c-add", "-": "c-del", "@": "c-out"}
+            body = "\n".join(
+                f'<span class="{cls[line[0]]}">{html.escape(line)}</span>' if line[:1] in cls else html.escape(line)
+                for line in lines)
         else:
             body = html.escape("\n".join(lines))
         return (f'<div class="code-block" data-lang="{html.escape(lang)}">'
@@ -364,7 +374,8 @@ def build_tool(key: str, cfg: dict, checkout: Path, commit: str, out: Path) -> t
         try:
             page.body = r.render(text)
         except DocsError as e:
-            raise DocsError(f"{page.rel}: {e}") from None
+            msg = str(e)  # link and image errors already name the page
+            raise DocsError(msg if msg.startswith(page.rel) else f"{page.rel}: {msg}") from None
         page.title = meta.get("title") or re.sub(r"<[^>]+>", "", html.unescape(r.h1)) or page.slug
         page.description = meta.get("description", "")
         page.heading = r.h1 or html.escape(page.title)

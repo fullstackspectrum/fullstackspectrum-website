@@ -99,6 +99,8 @@
 .code-block .c-prompt { color: var(--text-faint); user-select: none; }
 .code-block .c-cmd { color: var(--text); }
 .code-block .c-out { color: var(--text-dim); }
+.code-block .c-add { color: var(--blue-soft); }
+.code-block .c-del { color: var(--red); }
 .code-block .copy { padding: 3px 8px; }
 
 /* Tables */
