@@ -5,8 +5,9 @@
 # /docs/<key>/. Without it, the docs home links to the tool's README instead.
 # Order here is the order on the docs home.
 #
-# `ref` is a branch or tag. Point it at the latest release tag once a release
-# includes docs/, so the site documents what people can install.
+# `ref` is a branch or tag, or "latest-release" for the newest vX.Y.Z tag, so
+# the site documents what people can install. A tool's release workflow sends a
+# `docs` repository_dispatch to rebuild as soon as a new tag is out.
 
 [lockly]
 name = "Lockly"
@@ -20,7 +21,7 @@ accent = "red"
 [basely]
 name = "Basely"
 repo = "fullstackspectrum/basely"
-ref = "main"
+ref = "latest-release"
 docs = true
 summary = "Recommends a smaller, safer base image for each stage of a Dockerfile."
 meta = "cli · action · report"
