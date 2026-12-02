@@ -290,6 +290,21 @@ def front_matter(text: str) -> tuple[dict[str, str], str]:
 
 # ── Sources ────────────────────────────────────────────────────────────
 
+LATEST_RELEASE = "latest-release"
+
+
+def latest_release(repo: str) -> str:
+    """The newest vX.Y.Z tag, so the site documents what people can install.
+    Pre-release tags (v2.0.0-rc.1) and moving ones (v1) are passed over."""
+    out = subprocess.run(["git", "ls-remote", "--tags", "--refs", f"https://github.com/{repo}.git"],
+                         check=True, capture_output=True, text=True).stdout
+    versions = [tuple(map(int, m.groups())) for m in
+                re.finditer(r"refs/tags/v(\d+)\.(\d+)\.(\d+)$", out, re.MULTILINE)]
+    if not versions:
+        raise DocsError(f'{repo}: ref = "{LATEST_RELEASE}", but it has no vX.Y.Z tags')
+    return "v" + ".".join(map(str, max(versions)))
+
+
 def fetch(repo: str, ref: str, into: Path) -> str:
     url = f"https://github.com/{repo}.git"
     subprocess.run(["git", "clone", "--quiet", "--depth", "1", "--branch", ref, url, str(into)], check=True)
@@ -604,6 +619,8 @@ def build(out: Path, local: dict[str, Path]) -> None:
             if key in local:
                 checkout, commit = local[key], local_commit(local[key])
             else:
+                if cfg["ref"] == LATEST_RELEASE:
+                    cfg["ref"] = latest_release(cfg["repo"])
                 checkout = Path(tmp) / key
                 commit = fetch(cfg["repo"], cfg["ref"], checkout)
             _, tool = build_tool(key, cfg, checkout.resolve(), commit, out)
